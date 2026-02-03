@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Dancing Script", cursive;
+  color: #3a2f2f;
+  line-height: 1.7;
+
+  /* base red-pink background */
+  background-color: #d35151;
+
+  /* keep your image exactly the same */
+  background-image: linear-gradient(
+      rgba(255, 247, 242, 0.7),
+      rgba(255, 247, 242, 0.7)
+    ),
+    url("Dudububu.jpg");
+
+  background-size: contain;
+  background-position: center top;
+  background-repeat: repeat-y;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: url("WhatsApp\ Image\ 2026-02-03\ at\ 9.56.55\ AM\ \(1\).jpeg")
+    center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.intro-content p {
+  font-size: 50px;
+  color: #4a2f2f;
+  font-family: Georgia, serif;
+  letter-spacing: 0.5px;
+}
+
+/* SECTIONS */
+section {
+  padding: 0px 20px;
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+}
+
+/* HERO */
+.hero h1 {
+  font-size: 2.2rem;
+  font-family: "Dancing Script", cursive;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* STORY */
+.story p {
+  margin: 40px 0;
+  font-size: 1.05rem;
+}
+
+/* PHOTO ROW */
+.photo-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.photo-row img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* MOBILE TWEAK */
+@media (max-width: 480px) {
+  .photo-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* SECRET */
+.secret {
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.secret.show {
+  opacity: 1;
+}
+.heart {
+  position: absolute;
+  top: -10%;
+  font-size: 30px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+.valentine-text {
+  font-size: 28px;
+  font-weight: 500;
+  color: #3b2f2f;
+  text-align: center;
+}
+
+.valentine-text span {
+  color: #b23a48;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(178, 58, 72, 0.3);
+}
+.photo-row img {
+  border-radius: 16px;
+  border: 3px solid rgba(177, 18, 76, 0.35);
+  padding: 4px;
+  background: #fff;
+}
+.secret {
+  position: relative;
+  padding: 28px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+.secret::before,
+.secret::after {
+  content: "✨";
+  position: absolute;
+  font-size: 60px;
+  opacity: 0.7;
+}
+
+.secret::before {
+  top: -12px;
+  left: 20px;
+}
+
+.secret::after {
+  bottom: -12px;
+  right: 20px;
+}
+.secret::before,
+.secret::after {
+  animation: heartbeat 2.5s ease-in-out infinite;
+}
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.12);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  60% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Still Kids, Still Us</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="intro">
+      <div class="intro-content">
+        <p>Tap to begin ❤️</p>
+      </div>
+    </div>
+
+    <audio id="song">
+      <source src="Edd_Sheeran_-_Perfect_(mp3.pm).mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>We were kids when we fell in love</h1>
+      <p>And somehow, we grew up — together.</p>
+    </section>
+
+    <!-- STORY -->
+    <section class="story">
+      <p>
+        We’ve known each other since 5th standard — growing up in the same
+        place, crossing paths long before we knew our story had already begun..
+        <br /><br />
+        I never knew that one day, you would become my safest place.
+      </p>
+
+      <!-- PHOTO ROW -->
+      <div class="photo-row">
+        <img src="1st pic.jpeg" />
+        <img src="new2nd.jpeg" />
+        <img src="3rd.jpeg" />
+      </div>
+
+      <p>
+        Five years of love — but a lifetime of knowing each other.
+        <br /><br />
+        We didn’t grow perfectly. We just grew honestly.
+      </p>
+
+      <!-- PHOTO ROW -->
+      <div class="photo-row">
+        <img src="4th.jpeg" />
+        <img src="5th.jpeg" />
+        <img src="6th.jpeg" />
+      </div>
+
+      <p>
+        Some days were loud. Some days were quiet.
+        <br /><br />
+        But you stayed.
+      </p>
+
+      <!-- PHOTO ROW -->
+      <div class="photo-row">
+        <img src="new8th.jpeg" />
+        <img src="new7th.jpeg" />
+        <img src="8th- Grad.jpeg" />
+      </div>
+
+      <p>
+        The thing I admire most about you is the way you handle me.
+        <br /><br />
+        My moods. My silence. My overthinking.
+      </p>
+
+      <!-- PHOTO ROW -->
+      <div class="photo-row">
+        <img src="8.11 Grad.jpeg" />
+        <img src="9th.jpeg" />
+        <img src="10th.jpeg" />
+      </div>
+
+      <p>
+        You never tried to change me. You just stayed — patiently, gently,
+        always.
+      </p>
+
+      <!-- PHOTO ROW -->
+      <div class="photo-row">
+        <img src="11th.jpeg" />
+        <img src="12th.jpeg" />
+        <img src="last.jpeg" />
+      </div>
+
+      <p>
+        Thank you for being my go-to, my everything. The way Cuddles holds me
+        together — that’s what you are to me..
+      </p>
+    </section>
+
+    <!-- SECRET -->
+    <section class="secret" id="secret">
+      <h2>Still kids. Still in love.</h2>
+      <h2>Still us.</h2>
+
+      <h2>Love you Duda❤️</h2>
+
+      <div class="valentine-text">
+        Happy Valentine’s Day <span>Kandhama❤️</span>
+      </div>
+    </section>
+
+    <!-- <script>
+      const intro = document.getElementById("intro");
+      const song = document.getElementById("song");
+      const secret = document.getElementById("secret");
+
+      // create hearts
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 5 + Math.random() * 5 + "s";
+        heart.style.fontSize = 14 + Math.random() * 20 + "px";
+        intro.appendChild(heart);
+      }
+
+      // tap to begin
+      intro.addEventListener("click", () => {
+        song.play();
+        intro.style.display = "none";
+      });
+
+      // reveal secret at bottom
+      window.addEventListener("scroll", () => {
+        if (
+          window.innerHeight + window.scrollY >=
+          document.body.offsetHeight - 60
+        ) {
+          secret.classList.add("show");
+        }
+      });
+    </script>-->
+    <script>
+      const intro = document.getElementById("intro");
+      const song = document.getElementById("song");
+      const secret = document.getElementById("secret");
+
+      // function to create hearts
+      function createHearts(count = 30, parent = document.body) {
+        for (let i = 0; i < count; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+          heart.style.fontSize = 14 + Math.random() * 20 + "px";
+          parent.appendChild(heart);
+
+          // remove heart after animation
+          heart.addEventListener("animationend", () => heart.remove());
+        }
+      }
+
+      // ❤️ Hearts for intro (tap to begin)
+      createHearts(50, intro);
+      setInterval(() => createHearts(10, intro), 2000);
+
+      // tap to begin functionality
+      intro.addEventListener("click", () => {
+        song.play();
+        intro.style.display = "none";
+
+        // optional: create hearts for main page after intro disappears
+        createHearts(50); // append to body by default
+        setInterval(() => createHearts(10), 2000);
+      });
+
+      // reveal secret at bottom
+      window.addEventListener("scroll", () => {
+        if (
+          window.innerHeight + window.scrollY >=
+          document.body.offsetHeight - 60
+        ) {
+          secret.classList.add("show");
+        }
+      });
+    </script>
+  </body>
+</html>
